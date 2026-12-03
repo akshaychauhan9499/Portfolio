@@ -1,48 +1,23 @@
 import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
 import { GraduationCap } from "lucide-react";
 
-const EducationSection = () => {
-  return (
-    <section id="education" className="py-20 section-transition">
-      <div className="container mx-auto px-6">
-        <h2 className="text-3xl font-bold mb-12 text-center">Education</h2>
-
-        <motion.div 
-          className="max-w-3xl mx-auto"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          <Card>
-            <CardContent className="p-8 mt-6">
-              <div className="flex flex-col md:flex-row md:items-center mb-6">
-                <div className="md:w-24 md:h-24 w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-4 md:mb-0 md:mr-6">
-                  <GraduationCap className="h-10 w-10 text-primary" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold">B.Tech in Electronics and Communication</h3>
-                  <p className="text-muted-foreground">Maharshi Dayanand University (MDU) | 2013 - 2017</p>
-                </div>
-              </div>
-              <div className="pl-0 md:pl-32">
-                <p className="mb-4">
-                  Completed a Bachelor's degree in Electronics and Communication Engineering with specialization in embedded systems and digital communication.
-                </p>
-                <ul className="list-disc list-inside space-y-2">
-                  <li>Core coursework in electronic circuits, signal processing, and communication systems</li>
-                  <li>Specialized in microprocessor architecture and programming</li>
-                  <li>Completed a capstone project on IoT-based home automation system</li>
-                  <li>Participated in technical symposiums and coding competitions</li>
-                </ul>
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
+const EducationSection = () => (
+  <section id="education" className="portfolio-section portfolio-section-alt">
+    <div className="portfolio-container">
+      <div className="mb-10">
+        <span className="section-kicker">Education</span>
+        <h2 className="section-heading">A foundation in engineering.</h2>
       </div>
-    </section>
-  );
-};
+      <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="portfolio-card flex flex-col gap-5 p-6 md:flex-row md:items-center md:p-8">
+        <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-[var(--portfolio-accent-soft)] text-[var(--portfolio-accent)]"><GraduationCap size={30} /></div>
+        <div className="flex-1">
+          <h3 className="text-xl font-extrabold text-[var(--portfolio-ink)]">B.Tech — Electronics & Communication Engineering</h3>
+          <p className="mt-2 text-sm font-semibold text-[var(--portfolio-accent)]">DPG Institute of Technology and Management (MDU) · Haryana</p>
+        </div>
+        <span className="w-fit rounded-full bg-[var(--portfolio-bg)] px-4 py-2 text-xs font-bold text-[var(--portfolio-muted)]">2017 — 2021</span>
+      </motion.div>
+    </div>
+  </section>
+);
 
 export default EducationSection;
