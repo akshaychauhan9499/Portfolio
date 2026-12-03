@@ -1,37 +1,20 @@
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
-  
-  const footerLinks = [
-    { href: "#home", label: "Home" },
-    { href: "#about", label: "About" },
-    { href: "#skills", label: "Skills" },
-    { href: "#projects", label: "Projects" },
-    { href: "#gallery", label: "Gallery" },
-    { href: "#contact", label: "Contact" },
-  ];
+import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 
-  return (
-    <footer className="bg-white dark:bg-gray-800 py-8 border-t border-gray-200 dark:border-gray-700">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="mb-4 md:mb-0">
-            <p>&copy; {currentYear} Akshay Chauhan. All rights reserved.</p>
-          </div>
-          <div className="flex space-x-4">
-            {footerLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm text-accent hover:text-primary transition-colors duration-200"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </div>
+const Footer = () => (
+  <footer className="portfolio-footer border-t py-8">
+    <div className="portfolio-container flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p className="font-extrabold text-[var(--portfolio-ink)]">Akshay Chauhan</p>
+        <p className="mt-1 text-xs">MERN Stack Developer · React.js Engineer</p>
+        <p className="mt-2 text-xs">© {new Date().getFullYear()} · Built with React and care.</p>
       </div>
-    </footer>
-  );
-};
+      <div className="flex items-center gap-5">
+        <a href="https://github.com/akshaychauhan9499" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold hover:text-[var(--portfolio-accent)]"><Github size={16} /> GitHub <ArrowUpRight size={13} /></a>
+        <a href="https://www.linkedin.com/in/chauhanakshay9499/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold hover:text-[var(--portfolio-accent)]"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={13} /></a>
+        <a href="#home" className="text-xs font-bold text-[var(--portfolio-accent)] hover:underline">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;
