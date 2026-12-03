@@ -1,111 +1,64 @@
 import { useState, useEffect } from "react";
+import { Menu, X, Code2 } from "lucide-react";
 import { ModeToggle } from "./ModeToggle";
+
+const navLinks = [
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Stack" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#contact", label: "Contact" },
+];
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Check if the page has scrolled to add background blur
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const toggleMobileMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
-  };
-
-  const closeMobileMenu = () => {
-    setMobileMenuOpen(false);
-  };
-
-  const navLinks = [
-    { href: "#home", label: "Home" },
-    { href: "#about", label: "About" },
-    { href: "#skills", label: "Skills" },
-    { href: "#experience", label: "Experience" },
-    { href: "#projects", label: "Projects" },
-    { href: "#education", label: "Education" },
-    { href: "#gallery", label: "Gallery" },
-    { href: "#contact", label: "Contact" },
-  ];
-
   return (
-    <header className={`fixed w-full z-50 transition-colors duration-300 ${scrolled ? "bg-white/90 dark:bg-background/90 backdrop-blur-sm" : ""}`}>
-      <div className="container mx-auto px-6 py-4">
-        <nav className="flex justify-between items-center">
-          {/* Logo */}
-          <a href="#home" className="text-xl font-bold text-primary">
-            AC
-          </a>
+    <header className={`portfolio-header fixed inset-x-0 top-0 z-50 transition-shadow ${scrolled ? "shadow-sm" : ""}`}>
+      <div className="portfolio-container flex h-[76px] items-center justify-between">
+        <a href="#home" className="flex items-center gap-3 font-extrabold tracking-tight" aria-label="Akshay Chauhan home">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--portfolio-accent)] text-white"><Code2 size={21} /></span>
+          <span className="text-[15px] text-[var(--portfolio-ink)]">akshay<span className="text-[var(--portfolio-accent)]">chauhan</span><span className="text-[var(--portfolio-muted)]">.dev</span></span>
+        </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium hover:text-primary transition-colors duration-200"
-              >
-                {link.label}
-              </a>
-            ))}
-            <ModeToggle />
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={toggleMobileMenu}
-            className="md:hidden p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
-            aria-label="Toggle menu"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-          </button>
-        </nav>
-      </div>
-
-      {/* Mobile Navigation Menu */}
-      <div
-        className={`md:hidden px-6 py-4 bg-white dark:bg-background border-t border-gray-100 dark:border-gray-800 ${
-          mobileMenuOpen ? "block" : "hidden"
-        }`}
-      >
-        <div className="flex flex-col space-y-4">
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium hover:text-primary transition-colors duration-200"
-              onClick={closeMobileMenu}
-            >
+            <a key={link.href} href={link.href} className="text-[13px] font-semibold text-[var(--portfolio-muted)] transition-colors hover:text-[var(--portfolio-accent)]">
               {link.label}
             </a>
           ))}
-          <div className="flex items-center">
-            <ModeToggle />
-            <span className="ml-2 text-sm font-medium">Toggle theme</span>
-          </div>
+          <ModeToggle />
+          <a href="#contact" className="portfolio-primary !px-5 !py-2.5 text-[13px]">Let's talk</a>
+        </nav>
+
+        <div className="flex items-center gap-3 md:hidden">
+          <ModeToggle />
+          <button onClick={() => setMobileMenuOpen((open) => !open)} className="rounded-lg border border-[var(--portfolio-line)] p-2 text-[var(--portfolio-ink)]" aria-label={mobileMenuOpen ? "Close menu" : "Open menu"} aria-expanded={mobileMenuOpen}>
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
+
+      {mobileMenuOpen && (
+        <nav className="border-t border-[var(--portfolio-line)] bg-[var(--portfolio-surface)] px-6 py-5 md:hidden" aria-label="Mobile navigation">
+          <div className="portfolio-container flex flex-col gap-5">
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-[var(--portfolio-ink)] hover:text-[var(--portfolio-accent)]">
+                {link.label}
+              </a>
+            ))}
+            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="portfolio-primary w-fit text-sm">Let's talk</a>
+          </div>
+        </nav>
+      )}
     </header>
   );
 };
