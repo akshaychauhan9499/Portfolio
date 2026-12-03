@@ -5,6 +5,7 @@ import AboutSection from "@/sections/AboutSection";
 import SkillsSection from "@/sections/SkillsSection";
 import ExperienceSection from "@/sections/ExperienceSection";
 import ProjectsSection from "@/sections/ProjectsSection";
+import EazeDayCaseStudy from "@/sections/EazeDayCaseStudy";
 import EducationSection from "@/sections/EducationSection";
 import GallerySection from "@/sections/GallerySection";
 import ContactSection from "@/sections/ContactSection";
@@ -19,6 +20,7 @@ const Home = () => {
         <SkillsSection />
         <ExperienceSection />
         <ProjectsSection />
+        <EazeDayCaseStudy />
         <EducationSection />
         {/* <GallerySection /> */}
         <ContactSection />
