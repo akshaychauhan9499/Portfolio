@@ -1,99 +1,45 @@
 import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
-import { Briefcase } from "lucide-react";
+import { BriefcaseBusiness, CheckCircle2 } from "lucide-react";
 
-interface Experience {
-  title: string;
-  company: string;
-  period: string;
-  description: string;
-  responsibilities: string[];
-}
-
-const experiences: Experience[] = [
-  {
-    title: "Software Developer",
-    company: "Apeejay Education Society",
-    period: "2020 - Present",
-    description: "Leading the development of web applications and internal tools that streamline educational processes and enhance student experiences.",
-    responsibilities: [
-      "Developed and maintained React-based web applications",
-      "Integrated various APIs for seamless data flow",
-      "Collaborated with cross-functional teams to deliver projects on time",
-      "Implemented responsive design principles for optimal user experience",
-    ],
-  },
-  {
-    title: "Junior Web Developer",
-    company: "Apeejay Education Society",
-    period: "2018 - 2020",
-    description: "Assisted in the development and maintenance of educational websites and internal applications.",
-    responsibilities: [
-      "Built responsive web interfaces using HTML, CSS, and JavaScript",
-      "Participated in code reviews and implemented feedback",
-      "Troubleshot and resolved website issues",
-      "Assisted in database management and optimization",
-    ],
-  },
-  {
-    title: "Web Development Intern",
-    company: "Tech Solutions Ltd.",
-    period: "2017 - 2018",
-    description: "Gained hands-on experience in web development while contributing to client projects.",
-    responsibilities: [
-      "Assisted senior developers in building website components",
-      "Learned and applied front-end development best practices",
-      "Participated in client meetings and requirement gathering",
-      "Documented code and created user guides",
-    ],
-  },
+const achievements = [
+  "Reduced UI rendering time by 30% using code splitting, lazy loading and memoization with React.memo, useMemo and useCallback.",
+  "Reduced new-feature development time by 40% across 5+ internal applications by building a reusable component library and data dashboards.",
+  "Built component-based React applications with Redux for shared state and consistent data flow across multi-module products.",
+  "Developed API integration layers with Axios interceptors, response transformation, loading states and error handling.",
+  "Shipped React Native mobile releases as Android APK builds and iOS App Store submissions.",
+  "Worked through Agile/Scrum cycles with Jira and GitHub, translating Figma designs into responsive, cross-browser interfaces.",
 ];
 
-const ExperienceSection = () => {
-  return (
-    <section id="experience" className="py-20 section-transition">
-      <div className="container mx-auto px-6">
-        <h2 className="text-3xl font-bold mb-12 text-center">Work Experience</h2>
-
-        <div className="max-w-3xl mx-auto">
-          {/* Timeline */}
-          <div className="relative pl-12 md:pl-16">
-            {experiences.map((exp, index) => (
-              <motion.div 
-                key={index}
-                className="mb-12 last:mb-0 relative"
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true, margin: "-100px" }}
-              >
-                {/* Timeline line */}
-                <div className="absolute -left-0.5 top-0 bottom-0 w-0.5 bg-gray-200 dark:bg-gray-700" />
-                
-                {/* Timeline dot */}
-                <div className="absolute -left-3 top-0 w-6 h-6 bg-primary rounded-full flex items-center justify-center z-10">
-                  <Briefcase className="h-3 w-3 text-white" />
-                </div>
-                
-                <Card>
-                  <CardContent className="p-6 mt-6">
-                    <h3 className="text-xl font-semibold text-primary">{exp.title}</h3>
-                    <div className="text-muted-foreground mb-2">{exp.company} | {exp.period}</div>
-                    <p className="mb-4">{exp.description}</p>
-                    <ul className="list-disc list-inside space-y-2">
-                      {exp.responsibilities.map((resp, idx) => (
-                        <li key={idx}>{resp}</li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+const ExperienceSection = () => (
+  <section id="experience" className="portfolio-section portfolio-section-alt">
+    <div className="portfolio-container">
+      <div className="mb-12 max-w-2xl">
+        <span className="section-kicker">Career journey</span>
+        <h2 className="section-heading">Experience built in production.</h2>
+        <p className="section-copy mt-4">Hands-on product development across education, HR, healthcare and internal workflow platforms.</p>
       </div>
-    </section>
-  );
-};
+      <motion.div initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="portfolio-card p-6 md:p-9">
+        <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+          <div className="flex gap-4">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[var(--portfolio-accent-soft)] text-[var(--portfolio-accent)]"><BriefcaseBusiness size={22} /></div>
+            <div>
+              <h3 className="text-xl font-extrabold text-[var(--portfolio-ink)]">Software Developer — React.js & Frontend</h3>
+              <p className="mt-1 font-semibold text-[var(--portfolio-accent)]">Apeejay Education Society</p>
+              <p className="mt-1 text-sm text-[var(--portfolio-muted)]">Gurgaon, Haryana</p>
+            </div>
+          </div>
+          <span className="w-fit rounded-full bg-[var(--portfolio-accent-soft)] px-4 py-2 text-xs font-bold text-[var(--portfolio-accent)]">March 2022 — Present</span>
+        </div>
+        <div className="my-7 border-t border-[var(--portfolio-line)]" />
+        <h4 className="mb-5 text-sm font-extrabold uppercase tracking-[.14em] text-[var(--portfolio-muted)]">Selected contributions</h4>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {achievements.map((item) => (
+            <li key={item} className="flex gap-3 text-sm leading-7 text-[var(--portfolio-muted)]"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[var(--portfolio-accent)]" />{item}</li>
+          ))}
+        </ul>
+      </motion.div>
+    </div>
+  </section>
+);
 
 export default ExperienceSection;
