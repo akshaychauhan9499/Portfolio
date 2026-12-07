@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, MapPin, Sparkles } from "lucide-react";
-import profileAc from "@/Assets/images/profile-AC.jpeg";
+import profileAc from "@/Assets/images/profile-akshay.jpg";
 
 const HeroSection = () => (
   <section id="home" className="relative flex min-h-[780px] items-center overflow-hidden pb-16 pt-28 md:min-h-screen">
